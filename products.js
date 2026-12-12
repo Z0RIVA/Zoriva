@@ -25,7 +25,7 @@ const AMAZON_DOMAIN = "https://www.amazon.com"; // change for .co.uk, .ca, etc.
 
 // Your website address, e.g. "https://www.zoriva.com" (no slash at the end).
 // Needed for Google (canonical links, sitemap.xml) and link previews.
-const SITE_URL = "";
+const SITE_URL = "https://zoriva.github.io";
 
 // After changing this file, rebuild the pages:  python3 build/build.py
 
