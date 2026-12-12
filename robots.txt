@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zoriva.github.io/sitemap.xml
+Sitemap: https://z0riva.github.io/Zoriva/sitemap.xml

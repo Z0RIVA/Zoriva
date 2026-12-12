@@ -16,6 +16,9 @@
      featured : true = colour shown first
      buy_url  : (optional) full link for the Buy now button, e.g. an Amazon
                 Attribution link for ads. Leave out to use amazon.com/dp/<ASIN>
+     rating   : Amazon star rating, typed exactly as Amazon shows it, e.g. "4.4"
+                ("" = not shown, e.g. no reviews yet)
+     reviews  : number of Amazon ratings, e.g. "128" ("" = not shown)
      status   : "live"   = on sale, with its own product page
                 "soon"   = shown in the Coming Soon section, no cart
                 "hidden" = not shown anywhere
@@ -25,7 +28,7 @@ const AMAZON_DOMAIN = "https://www.amazon.com"; // change for .co.uk, .ca, etc.
 
 // Your website address, e.g. "https://www.zoriva.com" (no slash at the end).
 // Needed for Google (canonical links, sitemap.xml) and link previews.
-const SITE_URL = "https://zoriva.github.io";
+const SITE_URL = "https://z0riva.github.io/Zoriva";
 
 // After changing this file, rebuild the pages:  python3 build/build.py
 
@@ -33,6 +36,10 @@ const SITE_URL = "https://zoriva.github.io";
 // whenever you change a price on Amazon, so the site never disagrees.
 const PRICES_AS_OF = "10 Dec 2026";
 const CURRENCY = "$";
+
+// Star ratings are typed in by hand from each Amazon product page.
+// Update them (and this date) now and then so the site never overstates them.
+const RATINGS_AS_OF = "";
 
 const PRODUCTS = [
   {
@@ -46,6 +53,8 @@ const PRODUCTS = [
     "blurb": "Camera, open-ear audio and real-time translation.",
     "image": "../stories/glasses-product.jpg",
     "featured": true,
+    "rating": "",
+    "reviews": "",
     "status": "live"
   },
   {
@@ -59,6 +68,8 @@ const PRODUCTS = [
     "blurb": "1.83\" HD display with Bluetooth calling.",
     "image": "../stories/watch-black-product.jpg",
     "featured": true,
+    "rating": "",
+    "reviews": "",
     "status": "live"
   },
   {
@@ -72,6 +83,8 @@ const PRODUCTS = [
     "blurb": "1.8\" HD display with Bluetooth calling.",
     "image": "../stories/watch-pink-product.jpg",
     "featured": true,
+    "rating": "",
+    "reviews": "",
     "status": "live"
   },
   {
@@ -85,6 +98,8 @@ const PRODUCTS = [
     "blurb": "Electric gua sha with heat, vibration and microcurrent.",
     "image": "../stories/scraper-product.jpg",
     "featured": true,
+    "rating": "",
+    "reviews": "",
     "status": "live"
   },
   {
@@ -98,6 +113,8 @@ const PRODUCTS = [
     "blurb": "Heated 4D kneading that feels like real hands.",
     "image": "../stories/massager-green.jpg",
     "featured": true,
+    "rating": "",
+    "reviews": "",
     "status": "live"
   },
   {
@@ -111,6 +128,8 @@ const PRODUCTS = [
     "blurb": "Heated 4D kneading that feels like real hands.",
     "image": "../stories/massager-black.jpg",
     "featured": false,
+    "rating": "",
+    "reviews": "",
     "status": "live"
   },
   {
@@ -124,6 +143,8 @@ const PRODUCTS = [
     "blurb": "Heated 4D kneading that feels like real hands.",
     "image": "../stories/massager-silver.jpg",
     "featured": false,
+    "rating": "",
+    "reviews": "",
     "status": "live"
   },
   {
@@ -137,6 +158,8 @@ const PRODUCTS = [
     "blurb": "Bright 50mm optics for birding, sport and stargazing.",
     "image": "../stories/bino-main.jpg",
     "featured": false,
+    "rating": "",
+    "reviews": "",
     "status": "live"
   },
   {
@@ -150,6 +173,8 @@ const PRODUCTS = [
     "blurb": "Gas-spring arms for two 13–34\" screens.",
     "image": "../stories/monitor-main.jpg",
     "featured": false,
+    "rating": "",
+    "reviews": "",
     "status": "live"
   },
   {
@@ -163,6 +188,8 @@ const PRODUCTS = [
     "blurb": "8L tub, cutting board and meat claws in one.",
     "image": "../stories/bbq-3in1.jpg",
     "featured": false,
+    "rating": "",
+    "reviews": "",
     "status": "live"
   },
   /* ---- Coming soon: listed on Amazon, not yet in stock (10 Dec 2026) ---- */
@@ -177,6 +204,8 @@ const PRODUCTS = [
     "blurb": "Compact HD binoculars for the trail.",
     "image": "../stories/bino12-black.jpg",
     "featured": false,
+    "rating": "",
+    "reviews": "",
     "status": "soon"
   },
   {
@@ -190,6 +219,8 @@ const PRODUCTS = [
     "blurb": "Compact HD binoculars for the trail.",
     "image": "../stories/bino12-green.jpg",
     "featured": false,
+    "rating": "",
+    "reviews": "",
     "status": "soon"
   },
   {
@@ -203,6 +234,8 @@ const PRODUCTS = [
     "blurb": "Glare-free, private screen for 13–16\" laptops.",
     "image": "../stories/laptop-shade.jpg",
     "featured": false,
+    "rating": "",
+    "reviews": "",
     "status": "soon"
   },
   {
@@ -216,6 +249,8 @@ const PRODUCTS = [
     "blurb": "Three screens, one clean desk.",
     "image": "https://m.media-amazon.com/images/I/21Y13nUIA0L._AC_SL1000_.jpg",
     "featured": false,
+    "rating": "",
+    "reviews": "",
     "status": "soon"
   },
   {
@@ -229,6 +264,8 @@ const PRODUCTS = [
     "blurb": "Adjustable arm for one 13–34\" screen.",
     "image": "https://m.media-amazon.com/images/I/41b6R-Ux38L._AC_SL1000_.jpg",
     "featured": false,
+    "rating": "",
+    "reviews": "",
     "status": "soon"
   },
   {
@@ -242,6 +279,8 @@ const PRODUCTS = [
     "blurb": "Quilted velvet booster seat for small dogs.",
     "image": "https://m.media-amazon.com/images/I/41DcJ+t339L._AC_SL1000_.jpg",
     "featured": false,
+    "rating": "",
+    "reviews": "",
     "status": "soon"
   },
   {
@@ -255,6 +294,8 @@ const PRODUCTS = [
     "blurb": "PU leather saddle for men and women.",
     "image": "https://m.media-amazon.com/images/I/31zNG9oJ3nL._AC_SL1000_.jpg",
     "featured": false,
+    "rating": "",
+    "reviews": "",
     "status": "soon"
   }
 ];

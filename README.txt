@@ -1,20 +1,18 @@
-ZORIVA WEBSITE
-==============
-Plain static site: upload everything in this folder to any web host.
+ZORIVA WEBSITE, VERSION 2 (new style)
+=====================================
+Plain static site: upload everything in this folder to your web host
+(GitHub Pages: replace the files in the Zoriva repository with these).
 
 Pages
-  index.html                          landing page (short overview)
-  products/<name>/index.html          one page per product, for ads and Google
-     ai-smart-glasses, smart-watch, heated-muscle-scraper, neck-shoulder-massager,
-     10x50-binoculars, dual-monitor-arm, collapsible-bbq-prep-tub
-  Use these product page links in your ads, e.g. https://YOUR-DOMAIN/products/smart-watch/
+  index.html                      homepage (hero, shop, collections, coming soon, FAQ)
+  products/<name>/index.html      one distraction-free page per product (for ads)
 
-Changing products, prices or links
-  Edit products.js (price, PRICES_AS_OF date, buy_url for Amazon Attribution links,
-  status "live"/"soon"/"hidden", SITE_URL). The pages are pre-built HTML, so after
-  editing, the pages must be rebuilt with build/build.py (kept outside this folder).
+Amazon star ratings  ->  ratings.json
+  Each page reads ratings.json when it opens, so replacing this ONE file
+  updates the ratings on every page. No rebuild needed.
+  Copy each rating exactly as Amazon shows it and set "as_of" to the date:
+     "B0HMDLVTVC": {"rating": "4.3", "reviews": "128"}
+  A product with an empty rating shows no stars. Refresh about once a month.
 
-SEO
-  Each page has its own title, description, Product schema (JSON-LD), Open Graph tags
-  and alt text. Once SITE_URL is set and the pages rebuilt, canonical links,
-  og:image and sitemap.xml are added. Submit sitemap.xml in Google Search Console.
+Prices, products, links  ->  products.js, then rebuild with build/build_v2.py
+FAQs                     ->  build/faq_v2.py, then rebuild
